@@ -7,6 +7,17 @@ sphere, and the sphere-sphere meet tells whether two of them intersect. The resu
 table of patches and an interactive 3D plot with the patches filled in. A second program
 runs whole batches of calculations over scanned parameter values, without plotting.
 
+## Example
+
+[![264 patches covering 43% of the unit sphere](docs/example/preview.png)](https://quantumjacopo137.github.io/Conformal_patches/example/)
+
+**[Open the interactive 3D plot](https://quantumjacopo137.github.io/Conformal_patches/example/)**
+(rotate, zoom, hover a patch, opacity slider). The picture is a static preview of it:
+264 non-touching patches covering 43% of the unit sphere, lognormal sizes with mean 0.08
+and width 0.03, `area_covered = 0.45`, `seed = 1`. The table is in
+[`docs/example/patches.csv`](docs/example/patches.csv); rebuild everything with
+`python tools/make_example.py`.
+
 ## What is where
 
 | Path | Contents |
@@ -19,6 +30,7 @@ runs whole batches of calculations over scanned parameter values, without plotti
 | `src/cga/params.py` | Reads and validates `input_parameter.txt` and `batch_calculation.txt` |
 | `src/cga/sizes.py` | The patch size laws (lognormal, gamma, weibull, pareto, gaussian) |
 | `tools/compare_size_laws.py` | Compares laws and placement orders by failure rate |
+| `tools/make_example.py` | Rebuilds the example in `docs/example/` shown above |
 | `src/cga/batch.py` | Runs a batch, names the result files, writes the summary |
 | `src/cga/plotting.py` | Builds the interactive Plotly figure |
 | `tests/` | pytest suite (includes a kingdon cross-check of the clash test) |
