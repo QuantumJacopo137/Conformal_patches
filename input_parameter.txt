@@ -1,0 +1,42 @@
+# =============================================================================
+#  PATCH CALCULATION                           run:  python run_patches.py
+#  Format:  name = value   # short reminder.   Missing names keep their defaults.
+# =============================================================================
+
+
+# ---- 1. COVERAGE TARGET -----------------------------------------------------
+
+area_covered           = 0.5            # target covered fraction of sphere area (0-0.7)
+threshold_area_covered = 0.1            # relative width of the accepted window (0-1)
+only_excess_area       = False          # False: A(1-t/2)..A(1+t/2); True: A..A(1+t)
+
+
+# ---- 2. PATCH SIZES (unit sphere) -------------------------------------------
+
+average_patch_size     = 0.1            # mean small-sphere radius
+distribution_width     = 0.05           # standard deviation of the patch size
+# size laws, best first: lognormal, gamma, weibull, pareto, gaussian
+size_distribution      = "lognormal"    # size law; mean/width above = its mean/std
+
+
+# ---- 3. PLACEMENT -----------------------------------------------------------
+
+# orders, best first: largest_first (sizes follow the law exactly), random
+placement_order        = "largest_first" # largest_first or random (random biases small)
+collision_buffer       = 0.003          # extra radius in clash test: min gap = 2x this
+
+
+# ---- 4. RUN CONTROL ---------------------------------------------------------
+
+until_target           = True           # True: run until target hit; False: max_attempts
+max_attempts           = 1_000_000      # candidate cap when until_target is False
+max_failed_draws       = 50_000         # rejected draws in a row = jammed, stop
+seed                   = 0              # random seed (same seed, same result)
+
+
+# ---- 5. OUTPUT --------------------------------------------------------------
+
+output_dir             = "output"       # results folder
+output_csv             = "patches.csv"  # patch table file name
+output_html            = "patches.html" # interactive plot file name
+open_plot              = True           # open the plot in the browser when done

@@ -1,0 +1,20 @@
+name: cga
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy<2
+  - numba<0.59  # clifford needs numba.generated_jit (removed in 0.59)
+  - scipy
+  - matplotlib
+  - plotly
+  - sympy
+  - pytest
+  - hypothesis
+  - ruff
+  - jupyterlab
+  - ipykernel
+  - clifford
+  - pip
+  - pip:
+      - kingdon

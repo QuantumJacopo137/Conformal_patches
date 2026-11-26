@@ -1,0 +1,48 @@
+# =============================================================================
+#  BATCH OF CALCULATIONS                       run:  python run_batch.py
+#  No plot. Results go to output/<batch_name>/.
+#  Same parameters as input_parameter.txt. A list [a, b, c] is scanned, a single
+#  value is used as is, and every combination of the listed values is run.
+#  Each combination is repeated N_calculation times (seeds seed, seed+1, ...).
+# =============================================================================
+
+
+# ---- 0. BATCH ---------------------------------------------------------------
+
+N_calculation          = 3                # repetitions of each setting
+batch_name             = "batch"          # folder output/<batch_name>/ (must not exist yet)
+
+
+# ---- 1. COVERAGE TARGET -----------------------------------------------------
+
+area_covered           = [0.1, 0.2, 0.3, 0.4, 0.5]  # target covered fraction (scan)
+threshold_area_covered = 0.1              # relative width of the accepted window
+only_excess_area       = False            # False: A(1-t/2)..A(1+t/2); True: A..A(1+t)
+
+
+# ---- 2. PATCH SIZES (unit sphere) -------------------------------------------
+
+average_patch_size     = 0.05             # mean small-sphere radius
+distribution_width     = 0.01             # standard deviation of the patch size
+# size laws, best first: lognormal, gamma, weibull, pareto, gaussian
+size_distribution      = "lognormal"      # size law; mean/width above = its mean/std
+
+
+# ---- 3. PLACEMENT -----------------------------------------------------------
+
+# orders, best first: largest_first (sizes follow the law exactly), random
+placement_order        = "largest_first"  # largest_first or random (random biases small)
+collision_buffer       = 0.003            # extra radius in clash test: min gap = 2x this
+
+
+# ---- 4. RUN CONTROL ---------------------------------------------------------
+
+until_target           = True             # True: run until target hit; False: max_attempts
+max_attempts           = 1_000_000        # candidate cap when until_target is False
+max_failed_draws       = 50_000           # rejected draws in a row = jammed, stop
+seed                   = 0                # base seed (single value); repetition k: seed+k
+
+
+# ---- 5. OUTPUT --------------------------------------------------------------
+
+output_dir             = "output"         # parent folder of the batch folder

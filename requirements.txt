@@ -1,0 +1,7 @@
+# Everything needed to run the calculation and its tests.
+# pip install -r requirements.txt && pip install -e .
+# (or use the conda environment in environment.yml)
+numpy>=1.26      # arrays, random numbers, the CGA clash test
+plotly>=5.20     # interactive 3D plot
+pytest>=8        # tests
+kingdon>=2.0     # tests only: independent Cl(4,1) algebra to cross-check the clash test
